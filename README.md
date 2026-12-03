@@ -3,10 +3,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-orange)](https://agentskills.io)
-[![Skills](https://img.shields.io/badge/skills-224-brightgreen)](#skills-catalog)
+[![Skills](https://img.shields.io/badge/skills-225-brightgreen)](#skills-catalog)
 [![npm](https://img.shields.io/npm/v/%40wenmai-ai%2Fwenmai-skills.svg)](https://www.npmjs.com/package/@wenmai-ai/wenmai-skills)
 
-**Wenmai Skills** 是面向跨境电商的数据型 AI Skill 集合，提供 224 个 API 驱动的 Skill，覆盖多平台商品与内容采集、Amazon 评论、YY数据、FastMoss、JIIMORE、Keepa、卖家精灵（SellerSprite）、SIF、Sorftime 和 ScrapeCreators 等数据源。
+**Wenmai Skills** 是面向跨境电商的数据型 AI Skill 集合，提供 225 个 API 驱动的 Skill，覆盖多平台商品与内容采集、Amazon 评论、YY数据、FastMoss、JIIMORE、Keepa、卖家精灵（SellerSprite）、SIF、Sorftime 和 ScrapeCreators 等数据源。
 
 本仓库遵循 [Agent Skills](https://agentskills.io) 开放标准，可用于稳卖 Agent、Codex、Claude Code、Cursor、GitHub Copilot 等支持 Agent Skills 的 AI 编程与智能体平台。
 
@@ -108,7 +108,7 @@ npx @wenmai-ai/wenmai-skills install wenmai-sif-asin-keywords --agent codex
 
 ## Setup
 
-所有 Skills 通过稳卖标准 API 获取数据。使用前请配置 API Key：
+所有 Skills 通过稳卖网关获取数据，包含标准 API 和 MCP 接口。使用前请配置 API Key：
 
 1. 参考[稳卖 Skills 使用指南](https://skill.wenmai-ai.com/wenmaiskills/use_guide.html)获取 `secret-key`。
 2. 设置环境变量：
@@ -121,7 +121,7 @@ npx @wenmai-ai/wenmai-skills install wenmai-sif-asin-keywords --agent codex
 
 ## Skills Catalog
 
-以下按数据源列出当前 224 个 Skill。
+以下按数据源列出当前 225 个 Skill。
 
 ### Alpha 多平台采集
 
@@ -199,6 +199,7 @@ npx @wenmai-ai/wenmai-skills install wenmai-sif-asin-keywords --agent codex
 
 | Skill | Description |
 | --- | --- |
+| `wenmai-sellersprite` | Amazon 平台：卖家精灵 V2 集合，28 个固定 MCP 工具覆盖商品、销量价格、类目、关键词与 ABA、广告和评论，模块按需读取 |
 | `wenmai-sellersprite-aba-research-monthly` | Amazon 平台：用于在指定 Amazon 站点和时间点（按月） |
 | `wenmai-sellersprite-aba-research-trend` | Amazon 平台：ABA选品-关键词的趋势数据，包含：ABA排名和搜索量 |
 | `wenmai-sellersprite-aba-research-weekly` | Amazon 平台：用于在指定 Amazon 站点和时间点（按周） |

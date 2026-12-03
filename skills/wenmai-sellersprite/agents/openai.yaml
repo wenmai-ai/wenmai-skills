@@ -1,0 +1,4 @@
+interface:
+  display_name: "卖家精灵 V2 数据集合"
+  short_description: "28 个工具覆盖 Amazon 商品、类目、关键词、广告和评论"
+  default_prompt: "使用 $wenmai-sellersprite，按我的站点和查询范围选择模块，调用真实数据并给出可追溯结论。"
