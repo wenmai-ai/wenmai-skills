@@ -1,4 +1,6 @@
-# 卖家精灵（SellerSprite） asin detail with coupon trend
+# 卖家精灵（SellerSprite） asin detail with coupon trend（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 卖家精灵（SellerSprite） ASIN 商品详情与 Coupon 趋势接口，用于查询指定 Amazon 市场中的商品完整信息及优惠券变化数据。
 

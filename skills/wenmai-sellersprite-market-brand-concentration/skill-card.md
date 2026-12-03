@@ -1,4 +1,6 @@
-# 卖家精灵（SellerSprite） market_brand_concentration
+# 卖家精灵（SellerSprite） market_brand_concentration（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 卖家精灵（SellerSprite） Amazon（亚马逊） 用于分析指定 Amazon 市场类目节点下的品牌集中度情况接口，通过固定 Wenmai standard API `market_brand_concentration` 返回可追溯的原始网关数据。
 

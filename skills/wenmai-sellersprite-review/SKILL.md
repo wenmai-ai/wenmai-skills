@@ -1,12 +1,14 @@
 ---
 name: wenmai-sellersprite-review
-description: "卖家精灵（SellerSprite） Amazon 评论接口，用于按 ASIN 查询评论标题、正文、评分、评论人、评论时间及接口支持的评价数据。当用户提到 Amazon 评论、ASIN 评价、差评分析、用户反馈、竞品口碑、VOC 或 SellerSprite review 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。"
+description: "卖家精灵（SellerSprite）旧版，将于 2026 年 12 月 8 日下线。Amazon 评论接口，用于按 ASIN 查询评论标题、正文、评分、评论人、评论时间及接口支持的评价数据。当用户提到 Amazon 评论、ASIN 评价、差评分析、用户反馈、竞品口碑、VOC 或 SellerSprite review 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。建议迁移至新版 wenmai-sellersprite（V2），根据查询任务选择对应模块。"
 metadata:
   author: wenmai-ai
   version: "1.0.0"
 ---
 
-# 卖家精灵（SellerSprite） review
+# 卖家精灵（SellerSprite） review（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 ## Overview
 

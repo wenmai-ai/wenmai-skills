@@ -21,8 +21,9 @@ test('lists all packaged skills', () => {
   const skills = result.stdout.trim().split('\n');
 
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(skills.length, 224);
+  assert.equal(skills.length, 225);
   assert.ok(skills.includes('wenmai-sif-asin-keywords'));
+  assert.ok(skills.includes('wenmai-sellersprite'));
 });
 
 test('requires an explicit agent without a custom directory', () => {
@@ -60,6 +61,31 @@ test('installs one skill and protects existing installations', (context) => {
   assert.equal(forcedInstall.status, 0, forcedInstall.stderr);
 });
 
+test('installs the SellerSprite collection with its nested resources', (context) => {
+  const temporaryRoot = fs.mkdtempSync(
+    path.join(os.tmpdir(), 'wenmai-skills-test-'),
+  );
+  context.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
+
+  const skillName = 'wenmai-sellersprite';
+  const result = runCli(['install', skillName, '--dir', temporaryRoot]);
+
+  assert.equal(result.status, 0, result.stderr);
+  for (const file of [
+    'SKILL.md',
+    'scripts/query.py',
+    'references/tools.zip',
+    'modules/asin-detail/MODULE.md',
+    'modules/asin-detail/references/api.md',
+  ]) {
+    assert.deepEqual(
+      fs.readFileSync(path.join(temporaryRoot, skillName, file)),
+      fs.readFileSync(path.join(__dirname, '..', 'skills', skillName, file)),
+      `${file} must be copied intact`,
+    );
+  }
+});
+
 test('installs all skills', (context) => {
   const temporaryRoot = fs.mkdtempSync(
     path.join(os.tmpdir(), 'wenmai-skills-test-'),
@@ -73,7 +99,7 @@ test('installs all skills', (context) => {
     .filter((entry) => entry.isDirectory());
 
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(installedSkills.length, 224);
+  assert.equal(installedSkills.length, 225);
 });
 
 test('installs into the Codex user directory', (context) => {

@@ -1,12 +1,14 @@
 ---
 name: wenmai-sellersprite-google-trend
-description: "卖家精灵（SellerSprite） Google Trends 关键词趋势接口，用于查询指定关键词在目标市场和时间范围内的搜索热度变化。当用户提到 Google 趋势、关键词热度、需求变化、季节性、市场趋势、关键词对比或 SellerSprite Google Trend 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。"
+description: "卖家精灵（SellerSprite）旧版，将于 2026 年 12 月 8 日下线。Google Trends 关键词趋势接口，用于查询指定关键词在目标市场和时间范围内的搜索热度变化。当用户提到 Google 趋势、关键词热度、需求变化、季节性、市场趋势、关键词对比或 SellerSprite Google Trend 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。建议迁移至新版 wenmai-sellersprite（V2），根据查询任务选择对应模块。"
 metadata:
   author: wenmai-ai
   version: "1.0.0"
 ---
 
-# 卖家精灵（SellerSprite） google trend
+# 卖家精灵（SellerSprite） google trend（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 ## Overview
 

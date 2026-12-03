@@ -3,10 +3,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-orange)](https://agentskills.io)
-[![Skills](https://img.shields.io/badge/skills-224-brightgreen)](#skills-catalog)
+[![Skills](https://img.shields.io/badge/skills-225-brightgreen)](#skills-catalog)
 [![npm](https://img.shields.io/npm/v/%40wenmai-ai%2Fwenmai-skills.svg)](https://www.npmjs.com/package/@wenmai-ai/wenmai-skills)
 
-**Wenmai Skills** 是面向跨境电商的数据型 AI Skill 集合，提供 224 个 API 驱动的 Skill，覆盖多平台商品与内容采集、Amazon 评论、YY数据、FastMoss、JIIMORE、Keepa、卖家精灵（SellerSprite）、SIF、Sorftime 和 ScrapeCreators 等数据源。
+**Wenmai Skills** 是面向跨境电商的数据型 AI Skill 集合，提供 225 个 API 驱动的 Skill，覆盖多平台商品与内容采集、Amazon 评论、YY数据、FastMoss、JIIMORE、Keepa、卖家精灵（SellerSprite）、SIF、Sorftime 和 ScrapeCreators 等数据源。
 
 本仓库遵循 [Agent Skills](https://agentskills.io) 开放标准，可用于稳卖 Agent、Codex、Claude Code、Cursor、GitHub Copilot 等支持 Agent Skills 的 AI 编程与智能体平台。
 
@@ -108,7 +108,7 @@ npx @wenmai-ai/wenmai-skills install wenmai-sif-asin-keywords --agent codex
 
 ## Setup
 
-所有 Skills 通过稳卖标准 API 获取数据。使用前请配置 API Key：
+所有 Skills 通过稳卖网关获取数据，包含标准 API 和 MCP 接口。使用前请配置 API Key：
 
 1. 参考[稳卖 Skills 使用指南](https://skill.wenmai-ai.com/wenmaiskills/use_guide.html)获取 `secret-key`。
 2. 设置环境变量：
@@ -121,7 +121,7 @@ npx @wenmai-ai/wenmai-skills install wenmai-sif-asin-keywords --agent codex
 
 ## Skills Catalog
 
-以下按数据源列出当前 224 个 Skill。
+以下按数据源列出当前 225 个 Skill。
 
 ### Alpha 多平台采集
 
@@ -197,46 +197,50 @@ npx @wenmai-ai/wenmai-skills install wenmai-sif-asin-keywords --agent codex
 
 ### SellerSprite（卖家精灵）
 
+卖家精灵旧版接口（下表标注“旧版”的 Skill）将于 **2026 年 12 月 8 日下线**。请迁移至新版 [`wenmai-sellersprite`](skills/wenmai-sellersprite/SKILL.md)（V2），按查询任务选择对应模块。
+
 | Skill | Description |
 | --- | --- |
-| `wenmai-sellersprite-aba-research-monthly` | Amazon 平台：用于在指定 Amazon 站点和时间点（按月） |
-| `wenmai-sellersprite-aba-research-trend` | Amazon 平台：ABA选品-关键词的趋势数据，包含：ABA排名和搜索量 |
-| `wenmai-sellersprite-aba-research-weekly` | Amazon 平台：用于在指定 Amazon 站点和时间点（按周） |
-| `wenmai-sellersprite-asin-coupon-trend` | Amazon 平台：查询指定 ASIN 在 Amazon 指定市场下的优惠价格信息 |
-| `wenmai-sellersprite-asin-detail` | Amazon 平台：ASIN 商品详情接口，用于查询单个商品的标题、品牌、类目、价格、销量、收入、评分、BSR 及接口支持的完整指标 |
-| `wenmai-sellersprite-asin-detail-with-coupon-trend` | Amazon 平台：ASIN 商品详情与 Coupon 趋势接口，用于查询指定 Amazon 市场中的商品完整信息及优惠券变化数据 |
-| `wenmai-sellersprite-asin-prediction` | Amazon 平台：查询指定 ASIN 在 Amazon 对应市场的商品基础信息及销量与销售额预测数据 |
-| `wenmai-sellersprite-bsr-prediction` | Amazon 平台：根据 Amazon 指定市场下的一级类目节点和大类 BSR 排名 |
-| `wenmai-sellersprite-competitor` | Amazon 平台：卖家精灵竞品查询接口，用于按 ASIN、品牌、卖家、类目、站点、月份、关键词或变体条件查找 Amazon 竞品及其指标 |
-| `wenmai-sellersprite-google-trend` | Amazon 平台：Google Trends 关键词趋势接口，用于查询指定关键词在目标市场和时间范围内的搜索热度变化 |
-| `wenmai-sellersprite-keepa-info` | Amazon 平台：获取指定 Amazon ASIN 的完整商品画像及多维度历史趋势数据(不含有销量数据) |
-| `wenmai-sellersprite-keyword-miner` | Amazon 平台：高级关键词流量与竞争分析工具（卖家决策级） |
-| `wenmai-sellersprite-keyword-order` | Amazon 平台：基于 ASIN 的关键词反查工具，用于分析某个或多个 ASIN |
-| `wenmai-sellersprite-keyword-research` | Amazon 平台：专业级 Amazon 关键词市场与选品分析工具 |
-| `wenmai-sellersprite-keyword-research-trends` | Amazon 平台：关键词选品-关键词的趋势数据，包含：搜索量，购买量，购买率，同比增长率，环比增长率，三个月增长率 |
-| `wenmai-sellersprite-market-brand-concentration` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的品牌集中度情况 |
-| `wenmai-sellersprite-market-ebc-distribution` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的A+视频分布 |
-| `wenmai-sellersprite-market-listing-date-distribution` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品上架时间分布与新品接受度 |
-| `wenmai-sellersprite-market-listing-trend-distribution` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品上架时间分布与生命周期 |
-| `wenmai-sellersprite-market-price-distribution` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品价格区间分布与市场定价结构 |
-| `wenmai-sellersprite-market-product-concentration` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品集中度情况 |
-| `wenmai-sellersprite-market-product-demand-trend` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品需求趋势情况 |
-| `wenmai-sellersprite-market-rating-distribution` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品评分值分布与市场成熟度评估 |
-| `wenmai-sellersprite-market-ratings-count-distribution` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品评分数区间分布与新品进入难度 |
-| `wenmai-sellersprite-market-research` | Amazon 平台：类目市场研究接口，用于分析市场规模、商品数量、销量、销售额、均价、评分、BSR、品牌与卖家集中度、新品占比和配送结构 |
-| `wenmai-sellersprite-market-seller-concentration` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的卖家集中度情况 |
-| `wenmai-sellersprite-market-seller-country-distribution` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的卖家所属地分布情况 |
-| `wenmai-sellersprite-market-seller-type-concentration` | Amazon 平台：用于分析指定 Amazon 市场类目节点下的卖家发货类型竞争情况 |
-| `wenmai-sellersprite-market-statistics` | Amazon 平台：类目节点统计接口，用于获取指定节点的 Top N 市场汇总、新品指标、平均销量、销售额、价格、评分和 BSR |
-| `wenmai-sellersprite-product-node` | Amazon 平台：查询 Amazon 产品类目信息的工具 |
-| `wenmai-sellersprite-product-search` | Amazon 平台：商品搜索与商品池筛选接口，可按关键词、类目、销量、销售额、BSR、价格、评分、卖家、品牌、徽章和配送方式等条件筛选商品 |
-| `wenmai-sellersprite-review` | Amazon 平台：评论接口，用于按 ASIN 查询评论标题、正文、评分、评论人、评论时间及接口支持的评价数据 |
-| `wenmai-sellersprite-traffic-extend` | Amazon 平台：用于在指定 Amazon 站点中，根据 ASIN、时间范围及多维筛选条件 |
-| `wenmai-sellersprite-traffic-keyword` | Amazon 平台：ASIN 流量关键词接口，用于查询关键词列表、自然位与广告位、搜索量、购买率、流量占比、关键词类型、转化类型和排名位置 |
-| `wenmai-sellersprite-traffic-keyword-stat` | Amazon 平台：ASIN 流量关键词概览统计接口，用于汇总自然词、广告词、流量词和转化词等关键词结构指标 |
-| `wenmai-sellersprite-traffic-listing` | Amazon 平台：关联商品接口，用于查询指定 ASIN 在站内关联的 Listing，分析商品间的竞品和流量关联关系 |
-| `wenmai-sellersprite-traffic-listing-stat` | Amazon 平台：用于分析 Amazon ASIN 的流量来源结构，包括免费流量、付费流量和关联类型分布 |
-| `wenmai-sellersprite-traffic-source` | Amazon 平台：流量来源分析接口，用于从 ASIN 或关键词维度查看流量关键词结构和接口支持的来源指标 |
+| `wenmai-sellersprite` | Amazon 平台：卖家精灵 V2 集合，28 个固定 MCP 工具覆盖商品、销量价格、类目、关键词与 ABA、广告和评论，模块按需读取 |
+| `wenmai-sellersprite-aba-research-monthly` | 旧版：Amazon 平台：用于在指定 Amazon 站点和时间点（按月） |
+| `wenmai-sellersprite-aba-research-trend` | 旧版：Amazon 平台：ABA选品-关键词的趋势数据，包含：ABA排名和搜索量 |
+| `wenmai-sellersprite-aba-research-weekly` | 旧版：Amazon 平台：用于在指定 Amazon 站点和时间点（按周） |
+| `wenmai-sellersprite-asin-coupon-trend` | 旧版：Amazon 平台：查询指定 ASIN 在 Amazon 指定市场下的优惠价格信息 |
+| `wenmai-sellersprite-asin-detail` | 旧版：Amazon 平台：ASIN 商品详情接口，用于查询单个商品的标题、品牌、类目、价格、销量、收入、评分、BSR 及接口支持的完整指标 |
+| `wenmai-sellersprite-asin-detail-with-coupon-trend` | 旧版：Amazon 平台：ASIN 商品详情与 Coupon 趋势接口，用于查询指定 Amazon 市场中的商品完整信息及优惠券变化数据 |
+| `wenmai-sellersprite-asin-prediction` | 旧版：Amazon 平台：查询指定 ASIN 在 Amazon 对应市场的商品基础信息及销量与销售额预测数据 |
+| `wenmai-sellersprite-asin-sales-trend` | 旧版：Amazon 平台：按站点与 ASIN 查询父体、子体的月度销量、销售额和价格趋势 |
+| `wenmai-sellersprite-bsr-prediction` | 旧版：Amazon 平台：根据 Amazon 指定市场下的一级类目节点和大类 BSR 排名 |
+| `wenmai-sellersprite-competitor` | 旧版：Amazon 平台：卖家精灵竞品查询接口，用于按 ASIN、品牌、卖家、类目、站点、月份、关键词或变体条件查找 Amazon 竞品及其指标 |
+| `wenmai-sellersprite-google-trend` | 旧版：Amazon 平台：Google Trends 关键词趋势接口，用于查询指定关键词在目标市场和时间范围内的搜索热度变化 |
+| `wenmai-sellersprite-keepa-info` | 旧版：Amazon 平台：获取指定 Amazon ASIN 的完整商品画像及多维度历史趋势数据(不含有销量数据) |
+| `wenmai-sellersprite-keyword-miner` | 旧版：Amazon 平台：高级关键词流量与竞争分析工具（卖家决策级） |
+| `wenmai-sellersprite-keyword-order` | 旧版：Amazon 平台：基于 ASIN 的关键词反查工具，用于分析某个或多个 ASIN |
+| `wenmai-sellersprite-keyword-research` | 旧版：Amazon 平台：专业级 Amazon 关键词市场与选品分析工具 |
+| `wenmai-sellersprite-keyword-research-trends` | 旧版：Amazon 平台：关键词选品-关键词的趋势数据，包含：搜索量，购买量，购买率，同比增长率，环比增长率，三个月增长率 |
+| `wenmai-sellersprite-market-brand-concentration` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的品牌集中度情况 |
+| `wenmai-sellersprite-market-ebc-distribution` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的A+视频分布 |
+| `wenmai-sellersprite-market-listing-date-distribution` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品上架时间分布与新品接受度 |
+| `wenmai-sellersprite-market-listing-trend-distribution` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品上架时间分布与生命周期 |
+| `wenmai-sellersprite-market-price-distribution` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品价格区间分布与市场定价结构 |
+| `wenmai-sellersprite-market-product-concentration` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品集中度情况 |
+| `wenmai-sellersprite-market-product-demand-trend` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品需求趋势情况 |
+| `wenmai-sellersprite-market-rating-distribution` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品评分值分布与市场成熟度评估 |
+| `wenmai-sellersprite-market-ratings-count-distribution` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的商品评分数区间分布与新品进入难度 |
+| `wenmai-sellersprite-market-research` | 旧版：Amazon 平台：类目市场研究接口，用于分析市场规模、商品数量、销量、销售额、均价、评分、BSR、品牌与卖家集中度、新品占比和配送结构 |
+| `wenmai-sellersprite-market-seller-concentration` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的卖家集中度情况 |
+| `wenmai-sellersprite-market-seller-country-distribution` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的卖家所属地分布情况 |
+| `wenmai-sellersprite-market-seller-type-concentration` | 旧版：Amazon 平台：用于分析指定 Amazon 市场类目节点下的卖家发货类型竞争情况 |
+| `wenmai-sellersprite-market-statistics` | 旧版：Amazon 平台：类目节点统计接口，用于获取指定节点的 Top N 市场汇总、新品指标、平均销量、销售额、价格、评分和 BSR |
+| `wenmai-sellersprite-product-node` | 旧版：Amazon 平台：查询 Amazon 产品类目信息的工具 |
+| `wenmai-sellersprite-product-search` | 旧版：Amazon 平台：商品搜索与商品池筛选接口，可按关键词、类目、销量、销售额、BSR、价格、评分、卖家、品牌、徽章和配送方式等条件筛选商品 |
+| `wenmai-sellersprite-review` | 旧版：Amazon 平台：评论接口，用于按 ASIN 查询评论标题、正文、评分、评论人、评论时间及接口支持的评价数据 |
+| `wenmai-sellersprite-traffic-extend` | 旧版：Amazon 平台：用于在指定 Amazon 站点中，根据 ASIN、时间范围及多维筛选条件 |
+| `wenmai-sellersprite-traffic-keyword` | 旧版：Amazon 平台：ASIN 流量关键词接口，用于查询关键词列表、自然位与广告位、搜索量、购买率、流量占比、关键词类型、转化类型和排名位置 |
+| `wenmai-sellersprite-traffic-keyword-stat` | 旧版：Amazon 平台：ASIN 流量关键词概览统计接口，用于汇总自然词、广告词、流量词和转化词等关键词结构指标 |
+| `wenmai-sellersprite-traffic-listing` | 旧版：Amazon 平台：关联商品接口，用于查询指定 ASIN 在站内关联的 Listing，分析商品间的竞品和流量关联关系 |
+| `wenmai-sellersprite-traffic-listing-stat` | 旧版：Amazon 平台：用于分析 Amazon ASIN 的流量来源结构，包括免费流量、付费流量和关联类型分布 |
+| `wenmai-sellersprite-traffic-source` | 旧版：Amazon 平台：流量来源分析接口，用于从 ASIN 或关键词维度查看流量关键词结构和接口支持的来源指标 |
 
 ### SIF 搜索智能
 

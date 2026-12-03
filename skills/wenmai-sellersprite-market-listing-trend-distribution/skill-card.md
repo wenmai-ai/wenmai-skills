@@ -1,4 +1,6 @@
-# 卖家精灵（SellerSprite） market_listing_trend_distribution
+# 卖家精灵（SellerSprite） market_listing_trend_distribution（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 卖家精灵（SellerSprite） Amazon（亚马逊） 用于分析指定 Amazon 市场类目节点下的商品上架时间分布与生命周期接口，通过固定 Wenmai standard API `market_listing_trend_distribution` 返回可追溯的原始网关数据。
 
