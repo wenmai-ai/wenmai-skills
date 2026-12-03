@@ -1,12 +1,14 @@
 ---
 name: wenmai-sellersprite-asin-sales-trend
-description: "调用稳卖 SellerSprite ASIN 销量趋势标准 API，查询指定 Amazon 站点与 ASIN 的商品信息，以及父体、子体的月度销量、销售额和价格趋势。用户提到 ASIN 销量趋势、月销量历史、销售额趋势、父子体销量对比或 SellerSprite sales trend 时使用。"
+description: "卖家精灵（SellerSprite）旧版，将于 2026 年 12 月 8 日下线。调用稳卖 SellerSprite ASIN 销量趋势标准 API，查询指定 Amazon 站点与 ASIN 的商品信息，以及父体、子体的月度销量、销售额和价格趋势。用户提到 ASIN 销量趋势、月销量历史、销售额趋势、父子体销量对比或 SellerSprite sales trend 时使用。建议迁移至新版 wenmai-sellersprite（V2），根据查询任务选择对应模块。"
 metadata:
   author: wenmai-ai
   version: "1.0.0"
 ---
 
-# SellerSprite ASIN 销量趋势
+# SellerSprite ASIN 销量趋势（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 调用固定的 Wenmai 标准 API：
 

@@ -1,4 +1,6 @@
-# 卖家精灵（SellerSprite） Product Search
+# 卖家精灵（SellerSprite） Product Search（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 卖家精灵（SellerSprite） Amazon 商品搜索与商品池筛选接口，可按关键词、类目、销量、销售额、BSR、价格、评分、卖家、品牌、徽章和配送方式等条件筛选商品。
 

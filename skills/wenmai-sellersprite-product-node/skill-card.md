@@ -1,4 +1,6 @@
-# 卖家精灵（SellerSprite） product_node
+# 卖家精灵（SellerSprite） product_node（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 卖家精灵（SellerSprite） Amazon（亚马逊） 查询 Amazon 产品类目信息的工具接口，通过固定 Wenmai standard API `product_node` 返回可追溯的原始网关数据。
 

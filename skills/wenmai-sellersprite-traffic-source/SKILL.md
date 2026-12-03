@@ -1,12 +1,14 @@
 ---
 name: wenmai-sellersprite-traffic-source
-description: "卖家精灵（SellerSprite） Amazon 流量来源分析接口，用于从 ASIN 或关键词维度查看流量关键词结构和接口支持的来源指标。当用户提到流量来源、ASIN 流量结构、关键词来源、自然流量与广告流量、竞品流量入口或 SellerSprite traffic source 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。"
+description: "卖家精灵（SellerSprite）旧版，将于 2026 年 12 月 8 日下线。Amazon 流量来源分析接口，用于从 ASIN 或关键词维度查看流量关键词结构和接口支持的来源指标。当用户提到流量来源、ASIN 流量结构、关键词来源、自然流量与广告流量、竞品流量入口或 SellerSprite traffic source 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。建议迁移至新版 wenmai-sellersprite（V2），根据查询任务选择对应模块。"
 metadata:
   author: wenmai-ai
   version: "1.0.0"
 ---
 
-# 卖家精灵（SellerSprite） traffic source
+# 卖家精灵（SellerSprite） traffic source（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 ## Overview
 

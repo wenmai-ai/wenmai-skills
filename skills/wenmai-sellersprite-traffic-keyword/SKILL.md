@@ -1,12 +1,14 @@
 ---
 name: wenmai-sellersprite-traffic-keyword
-description: "卖家精灵（SellerSprite） ASIN 流量关键词接口，用于查询关键词列表、自然位与广告位、搜索量、购买率、流量占比、关键词类型、转化类型和排名位置。当用户提到 ASIN 反查关键词、自然排名、广告排名、流量词、转化词、关键词占比或 SellerSprite traffic keyword 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。"
+description: "卖家精灵（SellerSprite）旧版，将于 2026 年 12 月 8 日下线。ASIN 流量关键词接口，用于查询关键词列表、自然位与广告位、搜索量、购买率、流量占比、关键词类型、转化类型和排名位置。当用户提到 ASIN 反查关键词、自然排名、广告排名、流量词、转化词、关键词占比或 SellerSprite traffic keyword 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。建议迁移至新版 wenmai-sellersprite（V2），根据查询任务选择对应模块。"
 metadata:
   author: wenmai-ai
   version: "1.0.0"
 ---
 
-# 卖家精灵（SellerSprite） Traffic Keyword
+# 卖家精灵（SellerSprite） Traffic Keyword（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 ## Overview
 

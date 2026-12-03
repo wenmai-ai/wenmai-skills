@@ -1,4 +1,6 @@
-# 卖家精灵（SellerSprite） asin_coupon_trend
+# 卖家精灵（SellerSprite） asin_coupon_trend（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 卖家精灵（SellerSprite） Amazon（亚马逊） 查询指定 ASIN 在 Amazon 指定市场下的优惠价格信息接口，通过固定 Wenmai standard API `asin_coupon_trend` 返回可追溯的原始网关数据。
 

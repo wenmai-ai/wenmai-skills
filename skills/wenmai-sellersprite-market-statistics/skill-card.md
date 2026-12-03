@@ -1,4 +1,6 @@
-# 卖家精灵（SellerSprite） Market Statistics
+# 卖家精灵（SellerSprite） Market Statistics（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 卖家精灵（SellerSprite） Amazon 类目节点统计接口，用于获取指定节点的 Top N 市场汇总、新品指标、平均销量、销售额、价格、评分和 BSR。
 

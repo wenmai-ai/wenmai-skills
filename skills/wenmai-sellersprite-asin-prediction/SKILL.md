@@ -1,12 +1,14 @@
 ---
 name: wenmai-sellersprite-asin-prediction
-description: "卖家精灵（SellerSprite） Amazon（亚马逊） 查询指定 ASIN 在 Amazon 对应市场的商品基础信息及销量与销售额预测数据接口，通过固定 Wenmai standard API `asin_prediction` 返回可追溯的原始网关数据。用于与该能力相关的数据查询、核验、分析或报告；当用户需要查询指定 ASIN 在 Amazon 对应市场的商品基础信息及销量与销售额预测数据或调用该接口时触发。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。"
+description: "卖家精灵（SellerSprite）旧版，将于 2026 年 12 月 8 日下线。Amazon（亚马逊） 查询指定 ASIN 在 Amazon 对应市场的商品基础信息及销量与销售额预测数据接口，通过固定 Wenmai standard API `asin_prediction` 返回可追溯的原始网关数据。用于与该能力相关的数据查询、核验、分析或报告；当用户需要查询指定 ASIN 在 Amazon 对应市场的商品基础信息及销量与销售额预测数据或调用该接口时触发。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。建议迁移至新版 wenmai-sellersprite（V2），根据查询任务选择对应模块。"
 metadata:
   author: wenmai-ai
   version: "1.0.0"
 ---
 
-# 卖家精灵（SellerSprite） asin_prediction
+# 卖家精灵（SellerSprite） asin_prediction（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 ## Overview
 

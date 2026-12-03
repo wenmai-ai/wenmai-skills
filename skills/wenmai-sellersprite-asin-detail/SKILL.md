@@ -1,12 +1,14 @@
 ---
 name: wenmai-sellersprite-asin-detail
-description: "卖家精灵（SellerSprite） Amazon ASIN 商品详情接口，用于查询单个商品的标题、品牌、类目、价格、销量、收入、评分、BSR 及接口支持的完整指标。当用户提到 ASIN 详情、商品数据、销量收入、BSR、竞品详情、Listing 基础指标或 SellerSprite 商品查询时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。"
+description: "卖家精灵（SellerSprite）旧版，将于 2026 年 12 月 8 日下线。Amazon ASIN 商品详情接口，用于查询单个商品的标题、品牌、类目、价格、销量、收入、评分、BSR 及接口支持的完整指标。当用户提到 ASIN 详情、商品数据、销量收入、BSR、竞品详情、Listing 基础指标或 SellerSprite 商品查询时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。建议迁移至新版 wenmai-sellersprite（V2），根据查询任务选择对应模块。"
 metadata:
   author: wenmai-ai
   version: "1.0.0"
 ---
 
-# 卖家精灵（SellerSprite） asin detail
+# 卖家精灵（SellerSprite） asin detail（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 ## Overview
 

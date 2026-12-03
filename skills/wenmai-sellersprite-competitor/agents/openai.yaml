@@ -1,6 +1,6 @@
 interface:
-  display_name: "稳卖 卖家精灵竞品查询"
-  short_description: "查竞品商品列表和基础指标"
+  display_name: "稳卖 卖家精灵竞品查询（旧版）"
+  short_description: "旧版，2026-12-08 下线；查竞品商品列表和基础指标"
   default_prompt: "Use $wenmai-sellersprite-competitor to fetch 卖家精灵竞品查询 data through Wenmai standard API."
 policy:
   allow_implicit_invocation: true

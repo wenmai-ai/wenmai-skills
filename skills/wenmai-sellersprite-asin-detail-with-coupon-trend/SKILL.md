@@ -1,12 +1,14 @@
 ---
 name: wenmai-sellersprite-asin-detail-with-coupon-trend
-description: "卖家精灵（SellerSprite） ASIN 商品详情与 Coupon 趋势接口，用于查询指定 Amazon 市场中的商品完整信息及优惠券变化数据。当用户提到 ASIN 详情、Coupon 趋势、优惠券历史、促销变化、竞品折扣或 SellerSprite coupon analysis 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。"
+description: "卖家精灵（SellerSprite）旧版，将于 2026 年 12 月 8 日下线。ASIN 商品详情与 Coupon 趋势接口，用于查询指定 Amazon 市场中的商品完整信息及优惠券变化数据。当用户提到 ASIN 详情、Coupon 趋势、优惠券历史、促销变化、竞品折扣或 SellerSprite coupon analysis 时触发此技能。即使用户未明确提及 卖家精灵（SellerSprite），只要任务需要上述接口能力，也应触发此技能。建议迁移至新版 wenmai-sellersprite（V2），根据查询任务选择对应模块。"
 metadata:
   author: wenmai-ai
   version: "1.0.0"
 ---
 
-# 卖家精灵（SellerSprite） asin detail with coupon trend
+# 卖家精灵（SellerSprite） asin detail with coupon trend（旧版）
+
+> 本 Skill 使用卖家精灵（SellerSprite）旧版接口，将于 **2026 年 12 月 8 日下线**。建议迁移至新版 `wenmai-sellersprite`（V2），根据查询任务选择对应模块。
 
 ## Overview
 
