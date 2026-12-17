@@ -1,0 +1,6 @@
+interface:
+  display_name: "GeekBI Temu 商品前台原始详情"
+  short_description: "调用 GeekBI Temu 商品前台原始详情接口，返回可追溯网关数据"
+  default_prompt: "Use $wenmai-geekbi-temu-goods-raw-detail to Temu 商品前台原始详情 and return traceable results."
+policy:
+  allow_implicit_invocation: true

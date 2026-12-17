@@ -34,16 +34,35 @@ Wenmai 网关外层通常包含 `code`、`message`、`requestId`、`supplier`、
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `data.author` | String | 创作者的 TikTok 昵称（如 asggkl71，对应 @asggkl71）。 |
-| `data.author_fans_count` | Integer | 创作者的粉丝数。 |
-| `data.like_count` | Integer | 视频点赞数。 |
-| `data.tag` | String | 视频话题标签，逗号分隔（每个以 # 开头）。 |
-| `data.title` | String | 视频标题。 |
-| `data.url` | String | TikTok 视频 URL。 |
-| `data.video_publish_time` | String | 视频发布时间，格式 yyyy-MM-dd HH:mm:ss。 |
-| `data.view_count` | Integer | 视频播放数。 |
+| `data[].author_avatar` | String | 达人头像 URL。 |
+| `data[].author_category` | String | 达人类目；无数据时返回 "未分类"。 |
+| `data[].author_fans_count` | Integer | 达人粉丝数。 |
+| `data[].author_id` | String | 达人 ID。 |
+| `data[].author_like_count` | Integer | 达人累计获赞数。 |
+| `data[].author_name` | String | 达人昵称。 |
+| `data[].author_recent_30_day_fans_growth` | Integer | 达人近 30 天粉丝增量。 |
+| `data[].author_recent_30_day_like_count` | Integer | 达人近 30 天获赞数。 |
+| `data[].author_recent_30_day_video_count` | Integer | 达人近 30 天发布视频数。 |
+| `data[].author_video_count` | Integer | 达人累计发布视频数。 |
+| `data[].estimated_promo_sales` | Integer | 预估带货销量。 |
+| `data[].estimated_promo_sales_amount` | Number | 预估带货销售额。 |
+| `data[].like_interaction_rate` | Number | 点赞互动率（%）。 |
+| `data[].likes` | Integer | 视频点赞数。 |
+| `data[].product_id` | String | 关联商品 ID。 |
+| `data[].publish_time` | String | 视频发布时间（yyyy-MM-dd）。 |
+| `data[].review_count` | Integer | 评论数。 |
+| `data[].review_interaction_rate` | Number | 评论互动率（%）。 |
+| `data[].shares` | Integer | 分享数。 |
+| `data[].tags` | Array | 视频话题标签数组。 |
+| `data[].thumbnail` | String | 视频缩略图 URL。 |
+| `data[].video_id` | String | 视频 ID。 |
+| `data[].video_title` | String | 视频标题。 |
+| `data[].views` | Integer | 播放数。 |
+
 
 ## 使用要点
+
+- 变更说明（2026-10-28）：上游 `tiktok_product_video` 已移除，现经 `tiktok_video_search_from_name`（query_type=2 按商品查带货视频）实现；响应为带货视频数组，含达人字段。原 `data.author`/`data.url`/`data.tag` 等字段以新字段为准。
 
 - 必填字段：`product_id`, `site`。
 - 保留源文档字段名、类型和层级；数组字段以 `[]` 标识。
@@ -53,7 +72,7 @@ Wenmai 网关外层通常包含 `code`、`message`、`requestId`、`supplier`、
 
 | 场景 | 处理建议 |
 |---|---|
-| 缺少 API Key | 设置 `WENMAI_API_KEY` 或兼容的 `WENMAI_SECRET_KEY`，不要在文件、日志或对话中写入密钥。 |
+| 缺少 API Key | 先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要在文件、日志或对话中写入密钥。 |
 | 余额或额度不足 | 前往 https://agent.wenmai-ai.com/ 充值。 |
 | 参数错误 | 按请求表检查必填字段、字段类型、站点、日期和分页范围。 |
 | HTTP、网络或超时错误 | 保留状态码和脱敏错误摘要，检查网关地址、网络和超时配置。 |

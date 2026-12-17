@@ -63,7 +63,7 @@ Wenmai 标准 API 返回统一响应。成功时 `code` 为 `OK`，业务数据�
 
 | 场景 | 处理建议 |
 |------|----------|
-| 缺少 API Key | 参考 https://skill.wenmai-ai.com/wenmaiskills/use_guide.html 获取 secret-key，并设置为 `WENMAI_API_KEY`（或 `WENMAI_SECRET_KEY`）；不要把 Key 写进 Skill 文件或对话。 |
+| 缺少 API Key | 先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要在文件、日志或对话中写入密钥。 |
 | 余额或额度不足 | 参考 https://skill.wenmai-ai.com/wenmaiskills/use_guide.html 完成充值后重试。 |
 | 参数错误 | 按上方请求参数表修正枚举值、日期格式、分页范围或必填字段。 |
 | 非 OK 响应 | 读取响应 `message` 与 `requestId`，按接口文档或联系网关排查。 |

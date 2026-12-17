@@ -1,5 +1,6 @@
 # FastMoss `creator_rank_top_ecommerce` API 参考
 
+调用 API 前，先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要要求用户在对话中粘贴密钥。
 ### creator_rank_top_ecommerce
 
 查看带货达人排行榜

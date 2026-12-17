@@ -1,0 +1,6 @@
+interface:
+  display_name: "Keepa 生成价格历史图"
+  short_description: "调用 Keepa standard API：生成价格历史图"
+  default_prompt: "Use $wenmai-keepa-graph-image to call keepa_graph_image and return traceable results."
+policy:
+  allow_implicit_invocation: true

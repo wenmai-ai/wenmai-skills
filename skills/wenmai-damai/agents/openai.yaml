@@ -1,0 +1,6 @@
+interface:
+  display_name: "大麦数据 Mercado Libre 套件"
+  short_description: "索引大麦美客多七个接口，按需调用对应模块，按需返回可追溯结果"
+  default_prompt: "Use $wenmai-damai as the Damai Mercado Libre catalog and call only the needed module."
+policy:
+  allow_implicit_invocation: true

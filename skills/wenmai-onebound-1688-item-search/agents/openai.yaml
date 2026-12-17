@@ -1,0 +1,6 @@
+interface:
+  display_name: "Onebound 1688 商品搜索"
+  short_description: "调用 Onebound 标准 API 搜索 1688 商品"
+  default_prompt: "Use $wenmai-onebound-1688-item-search to search 1688 products with traceable results."
+policy:
+  allow_implicit_invocation: true

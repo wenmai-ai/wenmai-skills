@@ -4,6 +4,11 @@ Sorftime Amazon（亚马逊） 类目历史市场报告接口，通过固定 Wen
 
 固定调用 Wenmai Sorftime standard API `category_report_from_history`，不接受动态端点或其他操作。
 
+## 接口说明
+
+- **当前状态**：consolidated。上游已将 category_report_from_history 合并进 category_report；网关将本端点透明转发到 category_report 并映射参数 start_date→query_start、end_date→query_date。
+- **补充说明**：无需改用其他端点；如需当前快照可用 `/wmapi/v1/sorftime/category-report`（category_report），月度历史商品快照可用 `/wmapi/v1/sorftime/product-search-from-history`（product_search_from_history）。
+
 - Provider: Sorftime
 - Platform: Amazon（亚马逊）
 - Operation: `category_report_from_history`

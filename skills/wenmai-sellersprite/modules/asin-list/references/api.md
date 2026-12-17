@@ -18,11 +18,11 @@
 | `matchType` | `string` | 否 | 标题关键词匹配。PHRASE 词组（默认，标题须同时包含全部词）；FUZZY 模糊（命中任一词）；EXACT 精准（连续短语）。仅作用于标题搜索，searchType 为 BRAND/SELLER/ASIN 时不改字段。 | enum=["PHRASE","FUZZY","EXACT"] |
 | `dimensionType` | `array<string>` | 否 | 商品尺寸等级，传下游 dimension_type 原值。美国常见 SS 小号标准、LS 大号标准、SB 小号大件、LB 大号大件，超大尺寸为 ELO/EL5O/EL7O/EL15O。不同站点编码不同。 | maxItems=20；uniqueItems=true |
 | `pkgDimensionType` | `array<string>` | 否 | 包装尺寸等级筛选，传结果里 pkgDimensionType 的原值，例如 STANDARD。和 dimensionType（SS/LS 等商品尺寸编码）不是同一个字段。 | maxItems=20；uniqueItems=true |
-| `asins` | `array<string>` | 否 | 按 ASIN 集合过滤；最多 40 个。 | maxItems=40；uniqueItems=true |
+| `asins` | `array<string>` | 否 | 按 ASIN 集合过滤；最多 40 个。每个元素必须是标准 10 位 Amazon ASIN（如 `"B08GHW4TBS"`），严禁把多个 ASIN 拼接成单个字符串或传入非 ASIN 编码。 | maxItems=40；uniqueItems=true |
 | `categoryId` | `string` | 否 | 类目节点 ID。 | — |
 | `categoryIdExact` | `boolean` | 否 | true 表示只查当前类目；缺省包含子类目。 | — |
 | `filterSub` | `boolean` | 否 | true 时按 categoryId 的末级节点做子类目编码过滤，对应旧版 filterSub=Y。必须同时传 categoryId。不是 categoryIdExact：那个开关控制类目路径是否包含下级。 | — |
-| `dataMonth` | `string` | 否 | 数据归档月份，格式 yyyyMM。不传时使用近 30 天数据；显式传入时必须是可用历史月份，不可用或晚于最新归档月会直接报错，不会回退近 30 天。响应中的 dataMode / dataMonth 表示实际数据口径。 | pattern="^\\d{6}$" |
+| `dataMonth` | `string` | 否 | 数据归档月份，格式 yyyyMM。**查询近期数据时严禁传当月或未归档月份，直接省略该字段即可默认返回近 30 天数据**；显式传入时必须是可用历史月份，晚于最新归档月会直接报错，不会回退近 30 天。响应中的 dataMode / dataMonth 表示实际数据口径。 | pattern="^\\d{6}$" |
 | `brandInclude` | `array<string>` | 否 | 按品牌包含过滤。 | maxItems=20；uniqueItems=true |
 | `brandExclude` | `array<string>` | 否 | 按品牌排除过滤。 | maxItems=20；uniqueItems=true |
 | `sellerInclude` | `array<string>` | 否 | 按卖家包含过滤。 | maxItems=20；uniqueItems=true |

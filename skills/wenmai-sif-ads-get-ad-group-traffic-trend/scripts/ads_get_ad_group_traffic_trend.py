@@ -9,5 +9,5 @@ if __name__ == "__main__":
         script_name='ads_get_ad_group_traffic_trend.py',
         path='/sif/ads-get-ad-group-traffic-trend',
         required_fields=['asin', 'campaignId', 'adGroupId'],
-        sample_params={'asin': 'B08GHW4TBS', 'adGroupId': 'CCL4', 'campaignId': 'SUBD'},
+        sample_params={'asin': 'B08GHW4TBS', 'adGroupId': 'ZYHE', 'campaignId': 'BUJJ'},
     )

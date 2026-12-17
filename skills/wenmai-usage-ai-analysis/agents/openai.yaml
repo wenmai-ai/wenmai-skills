@@ -1,0 +1,6 @@
+interface:
+  display_name: "企业用量 AI 分析"
+  short_description: "帮助企业管理员基于授权范围洞察非内容型用量趋势和异常"
+  default_prompt: "Use $wenmai-usage-ai-analysis to analyze enterprise usage for a supplied time range and goal."
+policy:
+  allow_implicit_invocation: true

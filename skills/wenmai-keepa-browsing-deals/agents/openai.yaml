@@ -1,0 +1,6 @@
+interface:
+  display_name: "Keepa 浏览优惠商品"
+  short_description: "调用 Keepa standard API：浏览优惠商品"
+  default_prompt: "Use $wenmai-keepa-browsing-deals to call keepa_browsing_deals and return traceable results."
+policy:
+  allow_implicit_invocation: true

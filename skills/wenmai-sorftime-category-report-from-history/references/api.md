@@ -11,12 +11,17 @@
 - **脚本入口**：`scripts/category_report_from_history.py`
 - **API key 与充值**：https://agent.wenmai-ai.com/
 
+## 接口说明
+
+- **当前状态**：consolidated。上游已将 category_report_from_history 合并进 category_report；网关将本端点透明转发到 category_report 并映射参数 start_date→query_start、end_date→query_date。
+- **补充说明**：无需改用其他端点；如需当前快照可用 `/wmapi/v1/sorftime/category-report`（category_report），月度历史商品快照可用 `/wmapi/v1/sorftime/product-search-from-history`（product_search_from_history）。
+
 ## 请求参数
 
 | 参数 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| `start_date` | String | 是 | 查看历史数据；指定起始日期，格式 yyyy-MM-dd。 |
-| `end_date` | String | 是 | 查看历史数据；指定 start_date 之后，指定结束日期。最多支持 40 天的组合。 |
+| `start_date` | String | 是 | 查看历史数据；指定起始日期，格式 yyyy-MM-dd。与 end_date 跨度需为 3–40 天（上游合并后约束）。 |
+| `end_date` | String | 是 | 查看历史数据；指定 start_date 之后，指定结束日期。与 start_date 跨度需为 3–40 天（上游合并后约束）。 |
 | `node_id` | String | 是 | 子类目 node_id，查询该子类目的数据；数据类型：string。 |
 | `amz_site` | String；允许值："US"、"GB"、"DE"、"FR"、"IN"、"CA"、"JP"、"ES"、"IT"、"MX"、"AE"、"AU"、"BR"、"SA" | 是 | Amazon 商城站点。允许值：US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA。 实际调用必须明确指定。 |
 
@@ -95,6 +100,8 @@ Wenmai 网关外层通常包含 `code`、`message`、`requestId`、`supplier`、
 
 ## 使用要点
 
+- 变更说明（2026-10-28）：上游 `category_report_from_history` 已合并为 `category_report`（`start_date`/`end_date` 映射为 `query_start`/`query_date`，支持 3-40 天跨度），对外字段不变；响应字段与下表一致。
+
 - 必填字段：`start_date`, `end_date`, `node_id`, `amz_site`。
 - 保留源文档字段名、类型和层级；数组字段以 `[]` 标识。
 - 结果摘要必须保留到原始响应字段的映射，不推断缺失值。
@@ -103,7 +110,7 @@ Wenmai 网关外层通常包含 `code`、`message`、`requestId`、`supplier`、
 
 | 场景 | 处理建议 |
 |---|---|
-| 缺少 API Key | 设置 `WENMAI_API_KEY` 或兼容的 `WENMAI_SECRET_KEY`，不要在文件、日志或对话中写入密钥。 |
+| 缺少 API Key | 先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要在文件、日志或对话中写入密钥。 |
 | 余额或额度不足 | 前往 https://agent.wenmai-ai.com/ 充值。 |
 | 参数错误 | 按请求表检查必填字段、字段类型、站点、日期和分页范围。 |
 | HTTP、网络或超时错误 | 保留状态码和脱敏错误摘要，检查网关地址、网络和超时配置。 |

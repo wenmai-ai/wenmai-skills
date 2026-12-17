@@ -1,5 +1,6 @@
 # FastMoss `product_overview` API 参考
 
+调用 API 前，先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要要求用户在对话中粘贴密钥。
 ### product_overview
 
 查看商品成交来源与整体数据总览
@@ -16,9 +17,9 @@
 | 字段 | 类型 | 是否必填 | 中文描述 |
 | --- | --- | --- | --- |
 | `filter` | object | 是 | 筛选条件。 |
-| `filter.end_date` | string | 否 | 结束日期。 |
+| `filter.end_date` | string | 否 | 结束日期，格式必须为 `YYYY-MM-DD`（如 `2026-12-07`）；不按日期筛选时直接省略，严禁传 `0` 或空串。 |
 | `filter.product_id` | string | 是 | 商品 ID。 |
-| `filter.start_date` | string | 否 | 开始日期。 |
+| `filter.start_date` | string | 否 | 开始日期，格式必须为 `YYYY-MM-DD`（如 `2026-11-07`）；不按日期筛选时直接省略，严禁传 `0` 或空串。 |
 | `filter.time_range_days` | integer | 否 | 统计时间范围（天）。 |
 
 #### 响应参数

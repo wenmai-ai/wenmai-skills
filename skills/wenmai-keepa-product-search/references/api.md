@@ -4,7 +4,7 @@
 
 - **请求地址**：`${WENMAI_API_ORIGIN:-https://all-api.wenmai-ai.com}/wmapi/v1/keepa/keepa-product-search`
 - **请求方式**：POST，`Content-Type: application/json`
-- **认证方式**：Header `secret-key: $WENMAI_API_KEY`，也兼容 `WENMAI_SECRET_KEY`；secret-key 获取与充值指引见 https://skill.wenmai-ai.com/wenmaiskills/use_guide.html。
+- **认证方式**：Header `secret-key: $WENMAI_API_KEY`，也兼容 `WENMAI_SECRET_KEY`；secret-key 在 https://agent.wenmai-ai.com/app/account 的个人中心获取，充值也在同一入口完成。
 - **接口编码**：`keepa_product_search`
 - **脚本入口**：`scripts/keepa_product_search.py`，脚本参数即标准 API POST Body JSON
 
@@ -22,7 +22,7 @@ POST Body（JSON）：
 
 | 参数 | 类型 | 必填 | 说明 |
 |------|------|------|------|
-| `domain` | integer | 是 | 可选值：`1` 美国、`2` 英国、`3` 德国、`4` 法国、`5` 日本、`6` 加拿大、`8` 意大利、`9` 西班牙、`10` 印度、`11` 墨西哥、`12` 巴西；默认建议美国站用 `1`。 |
+| `domain` | integer | 是 | 可选值：`1`、`2`、`3`、`4`、`5`、`6`、`8`、`9`、`10`、`11`。 |
 | `term` | string | 是 | 搜索词，示例 `water bottle`。 |
 | `type` | string | 否 | 搜索类型；WMAPI 文档未定义固定可选值，按上游 Keepa 支持值传入，默认可不传。 |
 | `page` | integer | 否 | 结果页码，从 `0` 开始；示例 `0`。 |
@@ -61,8 +61,8 @@ Wenmai 标准 API 返回统一响应。成功时 `code` 为 `OK`，业务数据�
 
 | 场景 | 处理建议 |
 |------|----------|
-| 缺少 API Key | 参考 https://skill.wenmai-ai.com/wenmaiskills/use_guide.html 获取 secret-key，并设置为 `WENMAI_API_KEY`（或 `WENMAI_SECRET_KEY`）；不要把 Key 写进 Skill 文件或对话。 |
-| 余额或额度不足 | 参考 https://skill.wenmai-ai.com/wenmaiskills/use_guide.html 完成充值后重试。 |
+| 缺少 API Key | 先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要在文件、日志或对话中写入密钥。 |
+| 余额或额度不足 | 到 https://agent.wenmai-ai.com/app/account 的个人中心充值后重试。 |
 | 参数错误 | 按上方请求参数表修正枚举值、日期格式、分页范围或必填字段。 |
 | 非 OK 响应 | 读取响应 `message` 与 `requestId`，按接口文档或联系网关排查。 |
 
@@ -78,4 +78,4 @@ curl -sS -X POST \
 
 ---
 
-来源：Wenmai WMAPI 文档 https://all-api.wenmai-ai.com/wmapi/docs。
+来源：Wenmai WMAPI 文档 https://all-api.wenmai-ai.com/wmapi/docs（2026-07-23 访问）。

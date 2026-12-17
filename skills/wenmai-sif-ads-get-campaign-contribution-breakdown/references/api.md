@@ -16,7 +16,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | `asin` | string | 是 | ASIN，例如 B0CLPGQWNB。 |
-| `campaignId` | string | 是 | Campaign 标识；支持短展示 ID 或加密 ID，例如 SUBD。 |
+| `campaignId` | string | 是 | Campaign 标识；支持短展示 ID 或加密 ID，例如 BUJJ；需先用 ads_get_asin_campaign_contribution_overview 取 campaign_id 或 campaign_display_id |
 | `start_date` | string | 是 | 周窗口开始日期，必须传周日（SIF 数据以周日为每周第一天，当周数据因T+1延迟不可用，如需查当周请使用近7天），格式 yyyy-MM-dd，如 '2026-03-29'。 |
 | `end_date` | string | 是 | 周窗口结束日期，必须等于 start_date + 6 天。 |
 | `breakdown_by` | string；可选值：“keyword”、“ad_group” | 是 | 拆解维度：keyword 或 ad_group；枚举含义：keyword=按关键词拆解贡献，ad_group=按广告组拆解贡献。 |
@@ -29,7 +29,7 @@
 {
   "asin": "B08GHW4TBS",
   "end_date": "2026-04-04",
-  "campaignId": "SUBD",
+  "campaignId": "BUJJ",
   "start_date": "2026-03-29",
   "breakdown_by": "keyword"
 }
@@ -74,7 +74,7 @@ Wenmai 网关外层通常包含 `code`、`message`、`requestId`、`supplier`、
 
 | 场景 | 处理建议 |
 |---|---|
-| 缺少 API Key | 设置 `WENMAI_API_KEY` 或兼容的 `WENMAI_SECRET_KEY`，不要在文件、日志或对话中写入密钥。 |
+| 缺少 API Key | 先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要在文件、日志或对话中写入密钥。 |
 | 余额或额度不足 | 前往 https://agent.wenmai-ai.com/ 充值。 |
 | 参数错误 | 按请求表检查必填字段、字段类型、站点、日期和分页范围。 |
 | HTTP、网络或超时错误 | 保留状态码和脱敏错误摘要，检查网关地址、网络和超时配置。 |

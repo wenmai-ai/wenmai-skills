@@ -16,7 +16,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | `asin` | string | 是 | ASIN，例如 B0CLPGQWNB。 |
-| `campaignId` | string | 是 | Campaign 标识；支持短展示 ID 或加密 ID，例如 HLLE。 |
+| `campaignId` | string | 是 | Campaign 标识；支持短展示 ID 或加密 ID，例如 BUJJ；需先用 ads_get_asin_campaign_contribution_overview 取 campaign_id 或 campaign_display_id |
 | `country` | string | 否 | 站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）。 |
 
 ## 请求示例
@@ -24,7 +24,7 @@
 ```json
 {
   "asin": "B08GHW4TBS",
-  "campaignId": "SUBD"
+  "campaignId": "BUJJ"
 }
 ```
 
@@ -61,7 +61,7 @@ Wenmai 网关外层通常包含 `code`、`message`、`requestId`、`supplier`、
 
 | 场景 | 处理建议 |
 |---|---|
-| 缺少 API Key | 设置 `WENMAI_API_KEY` 或兼容的 `WENMAI_SECRET_KEY`，不要在文件、日志或对话中写入密钥。 |
+| 缺少 API Key | 先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要在文件、日志或对话中写入密钥。 |
 | 余额或额度不足 | 前往 https://agent.wenmai-ai.com/ 充值。 |
 | 参数错误 | 按请求表检查必填字段、字段类型、站点、日期和分页范围。 |
 | HTTP、网络或超时错误 | 保留状态码和脱敏错误摘要，检查网关地址、网络和超时配置。 |

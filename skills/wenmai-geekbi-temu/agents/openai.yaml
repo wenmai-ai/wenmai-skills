@@ -1,0 +1,6 @@
+interface:
+  display_name: "GeekBI Temu 选品套件"
+  short_description: "查 Temu 站点、类目、商品、店铺、评论和图搜同款；按需只调需要的接口"
+  default_prompt: "Use $wenmai-geekbi-temu as the GeekBI Temu catalog and call only the needed module."
+policy:
+  allow_implicit_invocation: true

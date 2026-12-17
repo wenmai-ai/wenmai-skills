@@ -1,5 +1,6 @@
 # FastMoss `product_rank_top_selling` API 参考
 
+调用 API 前，先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要要求用户在对话中粘贴密钥。
 ### product_rank_top_selling
 
 查看热销爆品排行榜
@@ -17,15 +18,15 @@
 | --- | --- | --- | --- |
 | `filter` | object | 否 | 过滤参数。 |
 | `filter.category_id` | integer | 否 | 类目 ID。 |
-| `filter.date_type` | string | 是 | 统计周期类型。可选值：day（按日）、week（按周）、month（按月）。 |
-| `filter.date_value` | string | 是 | 统计周期值。 |
+| `filter.date_type` | string | 否 | 统计周期类型（与 `filter.date_value` 搭配；若已传 `filter.date_info` 则不要重复传）。可选值：day（按日）、week（按周）、month（按月）。 |
+| `filter.date_value` | string | 否 | 统计周期值（如 `2026-12-07`；若已传 `filter.date_info` 则不要重复传）。 |
 | `filter.region` | string | 否 | 国家/地区，例如：['US', 'GB', 'MX', 'ES', 'ID', 'VN', 'MY', 'TH', 'PH']。 |
 | `orderby` | array | 否 | 排序参数。 |
 | `orderby[].field` | string | 否 | 排序或统计字段。可选值：period_units_sold（统计周期销量）、period_gmv（统计周期 GMV）、total_units_sold（累计销量）、total_gmv（累计 GMV）、units_sold_growth_rate_percent（销量增长率百分比）。 |
 | `orderby[].order` | string | 否 | 排序方向。可选值：asc（升序）、desc（降序）。默认值："desc"。 |
 | `page` | integer | 否 | 页码，默认值：1。page * pagesize <= 500。 |
 | `pagesize` | integer | 否 | 每页条数，默认值：10。page * pagesize <= 500。pagesize 范围 [1, 100]。 |
-| `filter.date_info` | object | 是 | 日期信息，例如：{'type': 'day', 'value': '2026-02-01'}。 |
+| `filter.date_info` | object | 否 | 日期信息（推荐，与 `date_type`/`date_value` 二选一，避免冲突），例如：`{"type": "day", "value": "2026-12-07"}`。 |
 
 #### 响应参数
 
@@ -87,14 +88,12 @@ $body = @'
     "region" : "US",
     "date_info" : {
       "type" : "day",
-      "value" : "2026-02-01"
+      "value" : "2026-12-07"
     },
-    "date_type" : "day",
-    "date_value" : "2026-08-25",
     "category_id" : 2
   },
   "orderby" : [ {
-    "field" : "gmv",
+    "field" : "period_gmv",
     "order" : "desc"
   } ],
   "pagesize" : 10
@@ -127,14 +126,12 @@ curl -sS -X POST \
     "region" : "US",
     "date_info" : {
       "type" : "day",
-      "value" : "2026-02-01"
+      "value" : "2026-12-07"
     },
-    "date_type" : "day",
-    "date_value" : "2026-08-25",
     "category_id" : 2
   },
   "orderby" : [ {
-    "field" : "gmv",
+    "field" : "period_gmv",
     "order" : "desc"
   } ],
   "pagesize" : 10

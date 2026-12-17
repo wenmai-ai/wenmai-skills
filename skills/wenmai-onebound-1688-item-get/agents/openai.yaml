@@ -1,0 +1,6 @@
+interface:
+  display_name: "Onebound 1688 商品详情"
+  short_description: "调用 Onebound 标准 API 获取 1688 商品详情"
+  default_prompt: "Use $wenmai-onebound-1688-item-get to fetch traceable 1688 product details."
+policy:
+  allow_implicit_invocation: true
