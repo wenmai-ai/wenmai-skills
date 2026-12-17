@@ -30,7 +30,7 @@ metadata:
 
 ## How To Run
 
-请参考 https://skill.wenmai-ai.com/wenmaiskills/use_guide.html 获取 `secret-key`；Wenmai 个人中心为 https://agent.wenmai-ai.com/。额度或余额不足时，按该指南完成充值。运行脚本前，将 key 导出为 `WENMAI_API_KEY`（或兼容的 `WENMAI_SECRET_KEY`）。
+调用 API 前，先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`。任一变量存在时直接用于调用，不得展示、复述或记录密钥值；仅当两个环境变量都未获取到时，才请参考 https://skill.wenmai-ai.com/wenmaiskills/use_guide.html 获取 `secret-key`，并在本机配置环境变量。不得在未检查环境变量的情况下声称缺少 API Key。Wenmai 个人中心为 https://agent.wenmai-ai.com/；额度或余额不足时，按该指南完成充值。
 
 ```bash
 export WENMAI_API_KEY="replace-with-real-wenmai-api-key"
@@ -56,7 +56,7 @@ python3 scripts/shopee_keyword_relation_results.py '{"site":"TH"}'
 
 ## Error Handling
 
-- 缺少凭据时，提示设置 `WENMAI_API_KEY` 或 `WENMAI_SECRET_KEY`，不要要求用户在对话中粘贴密钥。
+- 调用前先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要要求用户在对话中粘贴密钥。
 - 参数错误时，对照 `references/api.md` 检查必填字段、包装层、字段类型、枚举值、市场、日期和分页限制。
 - HTTP、网络、超时、网关错误、`error`、非 `OK` 状态或非 JSON 响应发生时，报告脱敏后的状态码、消息、`requestId` 和 `warnings`，不要把异常或部分数据当作成功。
 - 额度或余额不足时，引导用户参考上述使用指南完成充值；不要反复重试或绕过上游限制。

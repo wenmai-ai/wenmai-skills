@@ -20,6 +20,11 @@ metadata:
 
 在构造请求或解释字段前阅读 `references/api.md`，以其中的参数、限制、响应字段和错误定义为事实来源。
 
+## 接口说明
+
+- **当前状态**：consolidated。上游已将 category_report_from_history 合并进 category_report；网关将本端点透明转发到 category_report 并映射参数 start_date→query_start、end_date→query_date。
+- **补充说明**：无需改用其他端点；如需当前快照可用 `/wmapi/v1/sorftime/category-report`（category_report），月度历史商品快照可用 `/wmapi/v1/sorftime/product-search-from-history`（product_search_from_history）。
+
 ## Workflow
 
 1. 提取并校验用户输入，保留用户指定的平台、市场、标识符和查询范围。
@@ -31,7 +36,7 @@ metadata:
 
 ## How To Run
 
-请参考 https://skill.wenmai-ai.com/wenmaiskills/use_guide.html 获取 `secret-key`；Wenmai 个人中心为 https://agent.wenmai-ai.com/。额度或余额不足时，按该指南完成充值。运行脚本前，将 key 导出为 `WENMAI_API_KEY`（或兼容的 `WENMAI_SECRET_KEY`）。
+调用 API 前，先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`。任一变量存在时直接用于调用，不得展示、复述或记录密钥值；仅当两个环境变量都未获取到时，才请参考 https://skill.wenmai-ai.com/wenmaiskills/use_guide.html 获取 `secret-key`，并在本机配置环境变量。不得在未检查环境变量的情况下声称缺少 API Key。Wenmai 个人中心为 https://agent.wenmai-ai.com/；额度或余额不足时，按该指南完成充值。
 
 ```bash
 export WENMAI_API_KEY="replace-with-real-wenmai-api-key"
@@ -57,7 +62,7 @@ python3 scripts/category_report_from_history.py '{"start_date":"2026-06-01","end
 
 ## Error Handling
 
-- 缺少凭据时，提示设置 `WENMAI_API_KEY` 或 `WENMAI_SECRET_KEY`，不要要求用户在对话中粘贴密钥。
+- 调用前先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要要求用户在对话中粘贴密钥。
 - 参数错误时，对照 `references/api.md` 检查必填字段、包装层、字段类型、枚举值、市场、日期和分页限制。
 - HTTP、网络、超时、网关错误、`error`、非 `OK` 状态或非 JSON 响应发生时，报告脱敏后的状态码、消息、`requestId` 和 `warnings`，不要把异常或部分数据当作成功。
 - 额度或余额不足时，引导用户参考上述使用指南完成充值；不要反复重试或绕过上游限制。

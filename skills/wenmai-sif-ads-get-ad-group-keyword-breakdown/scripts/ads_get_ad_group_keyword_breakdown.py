@@ -9,5 +9,5 @@ if __name__ == "__main__":
         script_name='ads_get_ad_group_keyword_breakdown.py',
         path='/sif/ads-get-ad-group-keyword-breakdown',
         required_fields=['asin', 'campaignId', 'adGroupId', 'date'],
-        sample_params={'asin': 'B08GHW4TBS', 'date': '2026-03-29', 'adGroupId': 'CCL4', 'campaignId': 'SUBD'},
+        sample_params={'asin': 'B08GHW4TBS', 'date': '2026-03-29', 'adGroupId': 'ZYHE', 'campaignId': 'BUJJ'},
     )

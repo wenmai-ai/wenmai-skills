@@ -17,11 +17,12 @@
 |---|---|---|---|
 | `asin` | string | 是 | ASIN，例如 B01NBNDC1T。 |
 | `country` | string | 否 | 站点代码（country字段），如 US(美国) / UK(英国) / DE(德国) / CA(加拿大) / JP(日本) / FR(法国) / ES(西班牙) / IT(意大利) / MX(墨西哥) / AU(澳大利亚) / AE(阿联酋) / BR(巴西) / SA(沙特阿拉伯)（默认 US）。 |
+| `beginDate` | string | 否 | 起始日期，格式 yyyy-MM-dd；按日粒度取数时与 lastDays 二选一，两者都不传会报参数错误 |
 | `dateAlignment` | boolean | 否 | 是否对齐开始时间。 |
 | `fetchKeepa` | boolean | 否 | 是否返回 Keepa 相关信息。 |
 | `fetchScore` | boolean | 否 | 是否返回得分相关信息。 |
 | `granularity` | string；可选值：“day”、“week”、“month” | 否 | 时间粒度；枚举含义：day=按日汇总，week=按周汇总，month=按月汇总。 |
-| `lastDays` | integer | 否 | 最近天数窗口，>=0。 |
+| `lastDays` | integer | 否 | 最近天数窗口，>=0；默认 granularity=day 时必填，与 beginDate 二选一 |
 | `lastMonths` | integer | 否 | 最近月数窗口，可选 1/2/3/6/12/24，默认 3；官方列出的候选值说明：1=回溯 1 个月，2=回溯 2 个月，3=回溯 3 个月，6=回溯 6 个月，12=回溯 12 个月，24=回溯 24 个月。 |
 | `listingSearch` | boolean | 否 | 是否使用 listingSearch 口径。 |
 
@@ -29,7 +30,9 @@
 
 ```json
 {
-  "asin": "B08GHW4TBS"
+  "asin": "B08GHW4TBS",
+  "country": "US",
+  "lastDays": 30
 }
 ```
 
@@ -59,7 +62,7 @@ Wenmai 网关外层通常包含 `code`、`message`、`requestId`、`supplier`、
 
 | 场景 | 处理建议 |
 |---|---|
-| 缺少 API Key | 设置 `WENMAI_API_KEY` 或兼容的 `WENMAI_SECRET_KEY`，不要在文件、日志或对话中写入密钥。 |
+| 缺少 API Key | 先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要在文件、日志或对话中写入密钥。 |
 | 余额或额度不足 | 前往 https://agent.wenmai-ai.com/ 充值。 |
 | 参数错误 | 按请求表检查必填字段、字段类型、站点、日期和分页范围。 |
 | HTTP、网络或超时错误 | 保留状态码和脱敏错误摘要，检查网关地址、网络和超时配置。 |

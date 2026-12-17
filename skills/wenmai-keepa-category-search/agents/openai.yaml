@@ -1,0 +1,6 @@
+interface:
+  display_name: "Keepa 搜索分类"
+  short_description: "调用 Keepa standard API：搜索分类"
+  default_prompt: "Use $wenmai-keepa-category-search to call keepa_category_search and return traceable results."
+policy:
+  allow_implicit_invocation: true

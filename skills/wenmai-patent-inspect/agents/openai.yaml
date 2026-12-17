@@ -1,0 +1,6 @@
+interface:
+  display_name: "稳卖 亚马逊专利风险检查"
+  short_description: "传入 Listing 标题和五点卖点，快速初筛专利侵权风险等级与关联品牌"
+  default_prompt: "Use $wenmai-patent-inspect to screen an Amazon Listing title and bullet points for potential patent infringement risk via the Wenmai patent inspection standard API."
+policy:
+  allow_implicit_invocation: true

@@ -9,5 +9,6 @@ if __name__ == "__main__":
         script_name='keepa_product_search.py',
         path='/keepa/keepa-product-search',
         required_fields=['domain', 'term'],
+        enum_fields={'domain': [1, 2, 3, 4, 5, 6, 8, 9, 10, 11]},
         sample_params={'domain': 1, 'term': 'water bottle', 'page': 0, 'asins-only': 1},
     )

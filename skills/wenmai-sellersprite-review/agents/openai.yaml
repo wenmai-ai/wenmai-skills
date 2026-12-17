@@ -1,6 +1,0 @@
-interface:
-  display_name: "稳卖 SellerSprite review（旧版）"
-  short_description: "旧版，2026-12-08 下线；按 ASIN 查询 Amazon 商品评论"
-  default_prompt: "Use $wenmai-sellersprite-review to call the Wenmai SellerSprite `review` standard API."
-policy:
-  allow_implicit_invocation: true

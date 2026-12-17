@@ -2,7 +2,7 @@
 
 ## 调用规范
 
-扩展版 ASIN 评论查询，默认返回最多 500 条；支持 limit 指定 1~500 条。
+扩展版 ASIN 评论实时查询，默认最多返回 500 条。触发异步抓取后立即返回当前库内快照；仅支持 `page`、`size`（1~500）、`sortField`、`sortOrder` 分页与排序，不支持 `star`、`limit`、`offset`、`hasMedia`、`purchased`、`vine`、`dateFrom`、`dateTo`、`sku` 等过滤参数。
 
 请求方式为 POST，请求地址为 `${WENMAI_API_ORIGIN:-https://all-api.wenmai-ai.com}/mcp/SELLERSPRITE_V2_MCP`。认证头为 `secret-key`，使用完整托管密钥；凭证读取与 JSON-RPC 信封见[通用协议](../../../references/api.md)。
 工具名为 `asin_review_list_extended`，业务字段放入 `params.arguments`。从 Skill 根目录调用共用 `scripts/query.py`，不增加 request 包装层。
@@ -14,25 +14,19 @@
 | 参数 | 类型 | 必填 | 说明 | 约束 |
 |---|---|---|---|---|
 | `marketplace` | `string` | 是 | 站点代码。 | enum=["AE","AU","BR","CA","DE","ES","FR","IN","IT","JP","MX","UK","US"] |
-| `asin` | `string` | 是 | 父体或子体 ASIN；服务端归一到父体，评论数据仅支持父体维度，不返回指定子体的独立评论。 | — |
-| `star` | `array<integer>` | 否 | 精确星级过滤，可多选；不传不过滤。 | minItems=1；maxItems=5；uniqueItems=true；items.enum=[1,2,3,4,5] |
-| `hasMedia` | `boolean` | 否 | true=有图片或视频；false=无图片且无视频；不传不过滤。 | — |
-| `purchased` | `boolean` | 否 | VP/实际购买过滤。true=只要已购买，false=只要未购买；不传不过滤。 | — |
-| `vine` | `boolean` | 否 | Vine 评论过滤。true=只要 Vine，false=排除 Vine；不传不过滤。 | — |
-| `dateFrom` | `string` | 否 | 评论日期下界，格式 yyyy-MM-dd，含当天；不传不过滤。 | pattern="^\\d{4}-\\d{2}-\\d{2}$" |
-| `dateTo` | `string` | 否 | 评论日期上界，格式 yyyy-MM-dd，含当天；不传不过滤。 | pattern="^\\d{4}-\\d{2}-\\d{2}$" |
-| `offset` | `integer` | 否 | 翻页起点，默认 0。与 limit 一起使用，下一页 offset 加上本次 limit。最大 5000。 | minimum=0；maximum=5000 |
-| `sort` | `string` | 否 | 排序方式，默认 DATE_DESC。 | enum=["DATE_DESC","DATE_ASC","STAR_DESC","STAR_ASC","HELPFUL_DESC","HELPFUL_ASC"] |
-| `sku` | `string` | 否 | 款式/SKU 关键词过滤；对评论的 skus 数组做大小写不敏感包含匹配，例如 Silver、Color: Silver；不传不过滤。 | — |
-| `limit` | `integer` | 否 | 返回条数，默认 500，最大 500；常用于批量获取 TopN 评论。 | minimum=1；maximum=500 |
+| `asin` | `string` | 是 | 待查询的单个 ASIN，可以是父体或子体。 | — |
+| `page` | `integer` | 否 | 页码，从 1 开始。不传时为 1。 | minimum=1 |
+| `size` | `integer` | 否 | 每页评论数，默认 500，最大 500。 | minimum=1；maximum=500 |
+| `sortField` | `string` | 否 | 排序字段，默认 LIKES。 | enum=["STAR","LIKES","DATE"] |
+| `sortOrder` | `string` | 否 | 排序方向，默认 DESC。 | enum=["ASC","DESC"] |
 
-业务参数根对象 `additionalProperties=false`，不接受表外字段。
+业务参数根对象 `additionalProperties=false`，不接受表外字段（禁止传 `star`、`limit`、`offset`、`sort` 等旧参数）。
 
 ## 请求示例
 
-业务参数示例：`{"marketplace":"US","asin":"B08GHW4TBS","limit":5}`
+业务参数示例：`{"marketplace":"US","asin":"B08GHW4TBS","page":1,"size":5}`
 
-从 Skill 根目录执行 `python3 scripts/query.py asin_review_list_extended '{"marketplace":"US","asin":"B08GHW4TBS","limit":5}'`。
+从 Skill 根目录执行 `python3 scripts/query.py asin_review_list_extended '{"marketplace":"US","asin":"B08GHW4TBS","page":1,"size":5}'`。
 
 示例仅说明请求形状，不是实测成功响应。示例中的 ASIN、类目或关键词须替换为用户的真实目标；参数组合仍受上游业务校验。
 

@@ -1,6 +1,6 @@
 ---
 name: wenmai-sellersprite
-description: "卖家精灵（SellerSprite）V2 的唯一集合入口。用户明确指定卖家精灵 V2 查询商品、销量、关键词、类目、ABA、广告或评论时，只使用本 Skill 的对应模块，不同时读取旧版 wenmai-sellersprite-keyword-miner 等 V1 原子 Skill。28 个固定 V2 工具，提供完整参数文档和共用调用脚本；简短查询不扩展为选品报告。"
+description: "卖家精灵 SellerSprite V2 的唯一集合入口。用户明确指定卖家精灵 V2 查询商品、销量、关键词、类目、ABA、广告或评论时，只使用本 Skill 的对应模块，不同时读取旧版 wenmai-sellersprite-keyword-miner 等 V1 原子 Skill。28 个固定 V2 工具，提供完整参数文档和共用调用脚本；简短查询不扩展为选品报告。"
 metadata:
   author: wenmai-ai
   version: "2.0.2"

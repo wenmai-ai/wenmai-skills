@@ -1,0 +1,6 @@
+interface:
+  display_name: "Keepa 查询头部卖家"
+  short_description: "调用 Keepa standard API：查询头部卖家"
+  default_prompt: "Use $wenmai-keepa-top-sellers to call keepa_top_sellers and return traceable results."
+policy:
+  allow_implicit_invocation: true

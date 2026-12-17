@@ -33,19 +33,38 @@ Wenmai 网关外层通常包含 `code`、`message`、`requestId`、`supplier`、
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `data.brand` | String | 品牌名称（缺失时为 "N/A"）。 |
-| `data.category` | String | 商品所属类目（含节点 ID），格式 `category:node_id`。 |
-| `data.cumulative_sale_count` | Integer | 上架以来的累计销量。 |
+| `data.author_count` | Integer | 关联带货达人数（仅 US 站点）。 |
+| `data.brand_name` | String | 品牌名称（缺失时为空字符串）。 |
+| `data.category` | Object | 商品所属一级类目对象。 |
+| `data.category.name` | String | 一级类目名称。 |
+| `data.category.node_id` | String | 一级类目 NodeId。 |
+| `data.cumulative_sale_count` | Integer | 上架以来累计销量。 |
+| `data.exposure_time` | String | 商品首次曝光日期（yyyy-MM-dd）。 |
+| `data.is_free_shipping` | Boolean | 是否包邮。 |
+| `data.location` | String | 发货地（缺失时为空字符串）。 |
+| `data.monthly_sale_amount` | Number | 月销售额（本地货币）。 |
 | `data.monthly_sale_count` | Integer | 月销量。 |
-| `data.price` | Number | 当前价格（数值，本地货币）。 |
-| `data.price_trend[]` | Array | 周度价格趋势；字符串数组，格式 `yyyy-MM-dd=$price`（无数据时为空字符串）。 |
+| `data.photo` | String | 商品主图 URL。 |
+| `data.price` | Number | 商品售价（本地货币）。 |
+| `data.product_id` | String | 商品 ID。 |
+| `data.product_name` | String | 商品标题。 |
 | `data.review_count` | Integer | 总评论数。 |
-| `data.sale_count_trend[]` | Array | 周度销量趋势；字符串数组，格式 `yyyy-MM-dd=sales`（无数据时为空字符串）。 |
-| `data.star` | Number | 星级（满分 5）。 |
-| `data.title` | String | 商品标题。 |
+| `data.seller_id` | String | 卖家 ID。 |
+| `data.shipping_fee` | Number | 运费（本地货币；包邮时为 0）。 |
+| `data.shop_type` | String | 店铺类型（如 普通商家 / 金牌卖家）。 |
+| `data.star` | Number | 星级（满分 5；无评论时为 0）。 |
+| `data.store_name` | String | 店铺名称。 |
+| `data.sub_category[]` | Array | 叶子类目对象数组。 |
+| `data.sub_category[].name` | String | 叶子类目名称。 |
+| `data.sub_category[].node_id` | String | 叶子类目 NodeId。 |
+| `data.video_count` | Integer | 带货视频数（仅 US 站点）。 |
+| `data.weekly_sale_amount` | Number | 周销售额（本地货币）。 |
 | `data.weekly_sale_count` | Integer | 近 7 天销量。 |
 
+
 ## 使用要点
+
+- 变更说明（2026-10-28）：上游 `tiktok_product_detail` 已合并为 `tiktok_product_request`；原 `price_trend`、`sale_count_trend`、`category`（字符串）等字段不再返回，响应改为店铺/类目/销量明细结构（下表为实测真实字段）。
 
 - 必填字段：`product_id`, `site`。
 - 保留源文档字段名、类型和层级；数组字段以 `[]` 标识。
@@ -55,7 +74,7 @@ Wenmai 网关外层通常包含 `code`、`message`、`requestId`、`supplier`、
 
 | 场景 | 处理建议 |
 |---|---|
-| 缺少 API Key | 设置 `WENMAI_API_KEY` 或兼容的 `WENMAI_SECRET_KEY`，不要在文件、日志或对话中写入密钥。 |
+| 缺少 API Key | 先自主检查当前进程环境变量 `WENMAI_API_KEY`，未获取到时再检查 `WENMAI_SECRET_KEY`；仅当两个环境变量都未获取到时，才提示用户在本机配置。不得在未检查环境变量的情况下声称缺少 API Key，也不要在文件、日志或对话中写入密钥。 |
 | 余额或额度不足 | 前往 https://agent.wenmai-ai.com/ 充值。 |
 | 参数错误 | 按请求表检查必填字段、字段类型、站点、日期和分页范围。 |
 | HTTP、网络或超时错误 | 保留状态码和脱敏错误摘要，检查网关地址、网络和超时配置。 |
